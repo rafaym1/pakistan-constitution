@@ -1,0 +1,24 @@
+The Constitution of Pakistan in Lean 4
+Copyright 2026 the project's contributors
+
+What is covered by which licence:
+
+- Code, Lean proofs and tools (Pakistan/, Pakistan.lean, tools/, lakefile.toml): Apache License,
+  Version 2.0. See LICENSE.
+
+- Writing and figures (README.md, EXPLAINED.md, FINDINGS.md, VERIFY.md, figures/): Creative Commons
+  Attribution 4.0 International (CC BY 4.0), https://creativecommons.org/licenses/by/4.0/
+  You may share and adapt them, with credit and a link to this project.
+
+- The text of the Constitution of the Islamic Republic of Pakistan (in data/articles.json,
+  data/pages.json, Pakistan/Text.lean and the quotations throughout) is the work of the
+  Government of Pakistan, reproduced from the Fourteenth Edition published by the Ministry of Law
+  and Justice. These licences do not cover it.
+
+- Quotations from news reports, reports and commentary are short extracts, credited in the Sources
+  of FINDINGS.md and EXPLAINED.md, and remain their authors' work.
+
+This project includes code adapted from Leanvidhan (https://github.com/Kuberwastaken/leanvidhan),
+Copyright 2026 Kuber Mehta, under the Apache License, Version 2.0: Pakistan/Kernel/Text.lean and
+Pakistan/Kernel/Cite.lean. Each file says what was changed. Leanvidhan's licence and NOTICE are in
+LICENSES/.

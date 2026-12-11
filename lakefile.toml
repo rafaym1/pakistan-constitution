@@ -1,0 +1,6 @@
+name = "pakistan-constitution"
+version = "0.1.0"
+defaultTargets = ["Pakistan"]
+
+[[lean_lib]]
+name = "Pakistan"

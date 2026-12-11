@@ -1,0 +1,65 @@
+# Runs on every push and pull request. Three checks:
+#   proofs     - every theorem and every quotation (lake build fails if a quotation is not in the text)
+#   generated  - the generated files are up to date with their sources
+#   official   - the text and page citations match the official PDF, downloaded fresh
+name: check
+
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+  schedule:
+    - cron: "0 6 * * 1"   # weekly, to notice if the official PDF changes or disappears
+
+permissions:
+  contents: read
+
+jobs:
+  proofs:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: leanprover/lean-action@v1
+        with:
+          build: true
+          test: false
+          lint: false
+      - name: No unfinished proofs or extra axioms
+        run: |
+          ! grep -rnE '\bsorry\b|native_decide|^axiom ' Pakistan Pakistan.lean
+
+  generated:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Regenerate
+        run: |
+          python3 -I tools/gen_text.py
+          python3 -I tools/gen_quotes.py
+          python3 -I tools/gen_coverage.py
+          python3 -I tools/gen_findings.py
+          python3 -I tools/gen_figures.py
+      - name: Nothing changed
+        run: git diff --exit-code
+
+  official:
+    runs-on: ubuntu-latest
+    continue-on-error: true   # depends on a government website being up
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install pypdf==6.21.4
+      - name: Download the official text
+        run: curl -fsSL --retry 3 -o "$RUNNER_TEMP/CoP27thA.pdf" https://www.pakp.gov.pk/wp-content/uploads/2024/07/CoP27thA.pdf
+      - name: Page citations
+        run: python3 tools/check_citations.py "$RUNNER_TEMP/CoP27thA.pdf"
+      - name: Re-extract the text
+        run: |
+          python3 tools/extract.py "$RUNNER_TEMP/CoP27thA.pdf"
+          python3 -I tools/gen_text.py
+          git diff --exit-code data/articles.json data/pages.json Pakistan/Text.lean
