@@ -219,7 +219,7 @@ F = [
       title='A President can stall a Bill by doing nothing',
       lede='Article 75 says what happens if the President signs a Bill or sends it back, but not if the President does neither.',
       plain=['When Parliament passes a Bill, the President has ten days to sign it or send it back with objections. If Parliament passes it again, it becomes law after ten more days whatever the President does.',
-             'The text gives that automatic route only for the second time. For the first, a President who simply does nothing has broken a duty, but nothing in the text turns the Bill into law.'],
+             'Only on the second round does the text turn silence into law. The first time, a President who simply does nothing has broken a duty, but nothing in the text makes the Bill law.'],
       quotes=[('75', 'the President shall, within ten days,– (a) assent to the Bill; or (b) in the case of a Bill other than a Money Bill, return the Bill'),
               ('75', 'the President shall give his assent within ten days, failing which such assent shall be deemed to have been given')],
       caveat='Lawyers disagree. When this happened in 2023, the government treated two such Bills as law, and some lawyers agreed.[^dawn-assent][^dawn-analysis]',
@@ -325,7 +325,27 @@ def explained():
     md = '\n'.join(o)
     return md + '\n' + cite.footnotes(md) + '\n'
 
+def anchor(title):
+    return re.sub(r'[^\w\- ]', '', title.lower()).replace(' ', '-')
+
+def put(path, tag, body):
+    s = path.read_text()
+    a, b = f'<!-- {tag}:start -->', f'<!-- {tag}:end -->'
+    assert s.count(a) == 1 and s.count(b) == 1, f'markers missing in {path.name}'
+    path.write_text(s[:s.index(a) + len(a)] + '\n' + body + '\n' + s[s.index(b):])
+
+def readme_block():
+    o = []
+    for i, d in enumerate(F, 1):
+        name = GRADES[d['grade']][0]
+        more = re.sub(r'\[\^[\w-]+\]', '', d['plain'][-1])   # footnotes live in EXPLAINED.md
+        o += [f'### {i}. {d["title"]}', '', f'![{d["title"]}](figures/{d["slug"]}.svg)', '',
+              f'{d["lede"]} {more}', '',
+              f'*{name}.* [Full explanation, quotations and sources →](EXPLAINED.md#{anchor(d["title"])})', '']
+    return '\n'.join(o).rstrip()
+
 if __name__ == '__main__':
+    put(ROOT / 'README.md', 'findings', readme_block())
     (ROOT / 'figures').mkdir(exist_ok=True)
     for d in F: (ROOT / 'figures' / f'{d["slug"]}.svg').write_text(d['fig']())
     (ROOT / 'EXPLAINED.md').write_text(explained())

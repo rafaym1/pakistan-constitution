@@ -105,4 +105,13 @@ for g, h, d in [('text', 'In the text', 'The words themselves show it. Whether i
         m += ['## ' + h, '', d, '', '| Finding | Where in the official text[^cop] | Caveat |', '|---|---|---|'] + ['| %s | %s | %s |' % (t, where(q), c) for t, gg, q, p, c in R if gg == g] + ['']
 md = '\n'.join(m + [CHECKED])
 (ROOT / 'FINDINGS.md').write_text(md + '\n' + cite.footnotes(md) + '\n')
+
+# the short table on the front page
+rows = ['| Finding | How sure |', '|---|---|']
+for g in ('text', 'model', 'reading'):
+    rows += ['| %s | %s |' % (x[0], {'text': 'In the text', 'model': 'Follows from our model', 'reading': 'Our interpretation'}[g]) for x in R if x[1] == g]
+s = (ROOT / 'README.md').read_text()
+a, b = '<!-- all:start -->', '<!-- all:end -->'
+assert s.count(a) == 1 and s.count(b) == 1
+(ROOT / 'README.md').write_text(s[:s.index(a) + len(a)] + '\n' + '\n'.join(rows) + '\n' + s[s.index(b):])
 from collections import Counter; print(len(R), Counter(x[1] for x in R))

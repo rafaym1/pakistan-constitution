@@ -61,7 +61,7 @@ Results cannot come before the vote, so no election can follow both rules. In 20
 
 When Parliament passes a Bill, the President has ten days to sign it or send it back with objections. If Parliament passes it again, it becomes law after ten more days whatever the President does.
 
-The text gives that automatic route only for the second time. For the first, a President who simply does nothing has broken a duty, but nothing in the text turns the Bill into law.
+Only on the second round does the text turn silence into law. The first time, a President who simply does nothing has broken a duty, but nothing in the text makes the Bill law.
 
 **The words of the Constitution**
 
