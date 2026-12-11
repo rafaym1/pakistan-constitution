@@ -11,6 +11,43 @@ and Justice, Fourteenth Edition), and cites its Article, clause and page. [VERIF
 says how to check everything yourself. None of this has been reviewed by a lawyer, and it is not
 legal advice.
 
+## What are these findings saying?
+
+They are not for or against anything. This project takes no political side. Think of it as
+proofreading the Constitution with a very strict proofreader: Lean does not care about politics,
+only about what the rules say when read exactly, whether they fit together, and what they allow.
+
+The findings are of three kinds.
+
+**1. Drafting mistakes.** The words contradict themselves, or point at the wrong place, usually
+left over from an amendment. They are like typos in a contract, and the fix is a change of wording.
+- The election rule says to vote *after* the Assembly’s term ends, but to announce the results
+  *before* it ends. Both cannot happen.
+- A clause on water disputes points to “clause (5)” of another Article, which was renumbered in 2010
+  and now means something else.
+- One Article misnames the new Federal Constitutional Court.
+
+**2. Gaps.** The text does not say what happens in a situation that can really occur. Gaps matter
+because people end up arguing, or going to court, over what the Constitution “really” means.
+- If the President neither signs nor returns a Bill, nothing says whether it becomes law. This
+  happened in 2023 and caused a dispute.
+- If the council that settles disputes between the federal government and the provinces splits
+  evenly, nothing breaks the tie.
+
+**3. Powers that are easy to miss.** The rules work as written, but they allow more than most
+readers would notice.
+- Judges are a minority on the body that picks judges.
+- An approved emergency has no time limit.
+- A former President cannot face criminal charges for life, even for treason.
+- The provinces’ veto over their own borders could itself be removed first.
+
+This third kind is where politics comes in. One person may think such a rule is sensible, another
+that it is dangerous. The project does not say which. It shows exactly what the text permits, so
+that the argument can be about something precise.
+
+In one sentence: this is what Pakistan’s Constitution says when read exactly, including where it
+contradicts itself, where it is silent, and what it quietly allows.
+
 ## What we found
 
 Eight of the findings, one picture each. Each links to the full explanation, with the exact words
